@@ -21,6 +21,9 @@ module sys_assertion
     @(negedge rst_n)
             !rst_n |-> (uio_out[5:4] == 2'b00);
     endproperty
+    
+    assert property(a_reset_status_low)
+    else $error("%0t: a_reset_status_low FAILED", $time);
 
 
     // 2. Reset: While rst_n is low, uo_out = 0x00 (RD_PTR and CBUF are cleared).
@@ -28,6 +31,9 @@ module sys_assertion
     @(negedge rst_n)
             !rst_n |-> (uo_out == 8'h00);
     endproperty
+
+    assert property(a_reset_dataout_zero)
+    else $error("%0t: a_reset_dataout_zero FAILED", $time);
 
 
     // 3. Status: BUSY and DONE are never high in the same cycle.
